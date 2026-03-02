@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Smart Calculator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0d1117;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Main Container */
+        .calculator {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 40px;
+            box-shadow: 25px 25px 50px #080a0d, -10px -10px 30px rgba(255, 255, 255, 0.02);
+            width: 350px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Display Screen */
+        .screen-container {
+            margin-bottom: 30px;
+        }
+        
+        #display {
+            width: 100%;
+            height: 100px;
+            background: transparent;
+            border: none;
+            color: #58a6ff;
+            font-size: 2.5rem;
+            text-align: right;
+            outline: none;
+            padding: 10px;
+            font-weight: 300;
+        }
+
+        /* Buttons Grid */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        button {
+            height: 65px;
+            width: 65px;
+            border-radius: 20px;
+            border: none;
+            background: #161b22;
+            color: #c9d1d9;
+            font-size: 1.3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 5px 5px 15px #080a0d, -5px -5px 15px #21262d;
+        }
+
+        button:active {
+            box-shadow: inset 5px 5px 10px #080a0d, inset -5px -5px 10px #21262d;
+            transform: scale(0.95);
+        }
+
+        /* Operators & Special Buttons */
+        .operator { color: #f0883e; }
+        .clear { color: #ff7b72; }
+        
+        .equal {
+            background: linear-gradient(145deg, #1f6feb, #0d419d);
+            color: white;
+            width: 150px; /* Spans 2 columns roughly */
+            grid-column: span 2;
+            border-radius: 20px;
+        }
+
+        /* Displaying result nicely */
+        .history {
+            color: #8b949e;
+            font-size: 0.9rem;
+            text-align: right;
+            height: 20px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="screen-container">
+        <div class="history" id="history"></div>
+        <input type="text" id="display" readonly placeholder="0">
+    </div>
+    
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button class="operator" onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="appendToDisplay('%')">%</button>
+        <button class="operator" onclick="appendToDisplay('/')">÷</button>
+        
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('*')">×</button>
+        
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="operator" onclick="appendToDisplay('-')">−</button>
+        
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+        
+        <button onclick="appendToDisplay('0')">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+    let history = document.getElementById('history');
+
+    function appendToDisplay(input) {
+        if (display.value === "Error") display.value = "";
+        display.value += input;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+        history.innerText = "";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            let expression = display.value;
+            // Handling percentage calculation
+            expression = expression.replace(/%/g, '/100');
+            
+            let result = eval(expression);
+            
+            history.innerText = display.value; // Show the question in small text
+            display.value = result;
+        } catch (error) {
+            display.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
